@@ -19,7 +19,7 @@ export function ProjectCard({ id, label, wide, bare, children }: {
   return (
     <li className={`relative row-span-2 mb-12 grid min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-subgrid gap-y-4 md:mb-16 ${wide ? 'md:col-span-2' : ''}`} data-card={id}>
       <div className="grid max-w-measure content-start gap-2">
-        <h2 className="ds-title-3"><Link href={projectHref(id)} className="text-inherit no-underline after:absolute after:inset-0">{title}</Link></h2>
+        <h2 className="ds-title-3"><Link href={projectHref(id)} className="text-inherit after:absolute after:inset-0">{title}</Link></h2>
         <p>{text}</p>
       </div>
       <figure className={`m-0 border border-line ${bare ? '' : 'p-4 md:p-6'}`}>
