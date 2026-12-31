@@ -2,3 +2,12 @@
 @import './ds/css/theme.css';
 @import './ds/css/index.css';
 @source not '../.design-system';
+
+/* Safari gives a picture of WorkGrid the wrong height when its shape comes from `aspect-ratio` inside a subgrid: the words then go under the picture.
+   The same shapes, held by a padding. To remove once the design system does it. */
+@media (min-width: 761px) {
+  .ds-project > .ds-project-media { min-height: 0; aspect-ratio: auto; }
+  .ds-project > .ds-project-media::before { content: ''; display: block; }
+  .ds-project:is(:nth-child(4n + 1), :nth-child(4n + 2)) > .ds-project-media::before { padding-top: 75%; }
+  .ds-project:is(:first-child, :last-child:nth-child(even)) > .ds-project-media::before { padding-top: 50%; }
+}

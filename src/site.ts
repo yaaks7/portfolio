@@ -20,15 +20,15 @@ export type ProjectId =
   | 'sentiment-analysis' | 'energy-optimization' | 'ml-optimization' | 'attention-comparator'
 
 /** In the order people should see them. `text` is one sentence: what the project shows. */
-export const PROJECTS: { id: ProjectId; title: string; text: string; note: string }[] = [
-  { id: 'deep-ofi', title: 'Deep Order Flow Imbalance', text: 'How much of a published LSTM result on order book data is left once the linear model is solved exactly. About half.', note: 'Research, market microstructure' },
-  { id: 'grid-trading', title: 'Grid Trading Backtester', text: 'Tests a grid strategy on 12 assets. In 2024 it gains 78% on Google and loses 13% on the yen.', note: 'Backtesting, Streamlit app' },
-  { id: 'options-pricing', title: 'Options Pricing', text: 'Prices the same option with four models and shows where the neural network drifts from Black-Scholes.', note: 'Derivatives, web app' },
-  { id: 'ml-prediction', title: 'ML Market Prediction', text: 'Asks two models for the direction of the S&P 500 tomorrow. Always saying “up” does better.', note: 'Machine learning, Streamlit app' },
-  { id: 'sentiment-analysis', title: 'Financial News Sentiment', text: 'Reads 2,521 articles with four sentiment models to see if tone predicts the return of the next day. It does not.', note: 'NLP, event study' },
-  { id: 'energy-optimization', title: 'HarmoniQ', text: 'Models the grid of Hydro-Québec and finds the cheapest mix of five energy sources.', note: 'Team project, network module' },
-  { id: 'ml-optimization', title: 'ML Optimization Algorithm', text: 'Trains a neural network without gradients, in C++ on the GPU.', note: 'C++17, ArrayFire' },
-  { id: 'attention-comparator', title: 'AI Attention Comparator', text: 'Measures speed and attention in BERT, DistilBERT and RoBERTa on the same 100 headlines.', note: 'NLP, notebook' },
+export const PROJECTS: { id: ProjectId; title: string; text: string }[] = [
+  { id: 'deep-ofi', title: 'Deep Order Flow Imbalance', text: 'How much of a published LSTM result on order book data is left once the linear model is solved exactly. About half.' },
+  { id: 'grid-trading', title: 'Grid Trading Backtester', text: 'Tests a grid strategy on 12 assets. In 2024 it gains 78% on Google and loses 13% on the yen.' },
+  { id: 'options-pricing', title: 'Options Pricing', text: 'Prices the same option with four models and shows where the neural network drifts from Black-Scholes.' },
+  { id: 'ml-prediction', title: 'ML Market Prediction', text: 'Asks two models for the direction of the S&P 500 tomorrow. Always saying “up” does better.' },
+  { id: 'sentiment-analysis', title: 'Financial News Sentiment', text: 'Reads 2,521 articles with four sentiment models to see if tone predicts the return of the next day. It does not.' },
+  { id: 'energy-optimization', title: 'HarmoniQ', text: 'Models the grid of Hydro-Québec and finds the cheapest mix of five energy sources.' },
+  { id: 'ml-optimization', title: 'ML Optimization Algorithm', text: 'Trains a neural network without gradients, in C++ on the GPU.' },
+  { id: 'attention-comparator', title: 'AI Attention Comparator', text: 'Measures speed and attention in BERT, DistilBERT and RoBERTa on the same 100 headlines.' },
 ]
 
 export const project = (id: ProjectId) => PROJECTS.find((p) => p.id === id)!
