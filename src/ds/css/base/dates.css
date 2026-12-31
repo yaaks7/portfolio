@@ -1,0 +1,35 @@
+/* Calendars and date fields. */
+@layer components {
+  .ds-days { --d: 40px; position: relative; width: fit-content; user-select: none; }
+  .ds-days .rdp-months { display: flex; flex-wrap: wrap; gap: 28px; }
+  .ds-days .rdp-month { position: relative; display: grid; grid-template-columns: var(--d) 1fr var(--d); align-items: center; width: calc(var(--d) * 7); }
+  .ds-days .rdp-month_caption { grid-column: 2; grid-row: 1; display: flex; justify-content: center; font-weight: var(--ds-shape-strong); }
+  .ds-days .rdp-caption_label { display: inline-flex; align-items: center; gap: 4px; }
+  .ds-days :is(.rdp-button_previous, .rdp-button_next) { grid-row: 1; width: var(--d); height: var(--d); display: grid; place-items: center; cursor: pointer; color: var(--ds-muted); border-radius: min(var(--ds-shape-control), 10px); }
+  .ds-days .rdp-button_previous { grid-column: 1; } .ds-days .rdp-button_next { grid-column: 3; }
+  .ds-days :is(.rdp-button_previous, .rdp-button_next) svg { width: 18px; height: 18px; stroke-width: 1.75; }
+  .ds-days :is(.rdp-button_previous, .rdp-button_next)[aria-disabled='true'] { color: var(--ds-faint); cursor: not-allowed; }
+  .ds-days .rdp-month_grid { grid-column: 1 / -1; border-collapse: collapse; margin-top: 4px; }
+  .ds-days .rdp-weekday { width: var(--d); height: 30px; padding: 0; font-weight: 400; font-size: var(--ds-text-small); color: var(--ds-muted); }
+  .ds-days .rdp-day { position: relative; padding: 1px 0; width: var(--d); height: var(--d); text-align: center; }
+  .ds-days .rdp-day_button { position: relative; width: var(--d); height: calc(var(--d) - 2px); display: grid; place-items: center; cursor: pointer; border-radius: min(var(--ds-shape-control), 50px); }
+  .ds-days .rdp-outside .rdp-day_button { color: var(--ds-muted); } .ds-days .rdp-disabled .rdp-day_button { color: var(--ds-faint); cursor: not-allowed; text-decoration: line-through; }
+  .ds-days .rdp-today .rdp-day_button { box-shadow: inset 0 0 0 1px var(--ds-edge); }
+  .ds-days .rdp-selected .rdp-day_button { background: var(--ds-action); color: var(--ds-on-action); box-shadow: none; }
+  .ds-days .rdp-range_middle { background: linear-gradient(var(--ds-hover) 0 0) 50% / 100% calc(100% - 2px) no-repeat; } .ds-days .rdp-range_middle .rdp-day_button { background: none; color: var(--ds-fg); }
+  .ds-days .rdp-range_start:not(.rdp-range_end) { background: linear-gradient(90deg, transparent 50%, var(--ds-hover) 50%) 50% / 100% calc(100% - 2px) no-repeat; } .ds-days .rdp-range_end:not(.rdp-range_start) { background: linear-gradient(90deg, var(--ds-hover) 50%, transparent 50%) 50% / 100% calc(100% - 2px) no-repeat; }
+  .ds-days .rdp-hidden { visibility: hidden; }
+  @media (hover: hover) { .ds-days .rdp-day:not(.rdp-selected, .rdp-disabled) .rdp-day_button:hover { background: var(--ds-hover); } .ds-days :is(.rdp-button_previous, .rdp-button_next):not([aria-disabled='true']):hover { color: var(--ds-fg); background: var(--ds-hover); } }
+  .ds-day-mark { position: absolute; bottom: 5px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--ds-muted); } .ds-day-mark[data-tone='accent'] { background: var(--ds-accent); } .ds-day-mark[data-tone='alert'] { background: var(--ds-alert); }
+  .ds-days .rdp-selected:not(.rdp-range_middle) .ds-day-mark { background: currentColor; }
+  .ds-days .rdp-dropdowns { display: flex; gap: 4px; } .ds-days .rdp-dropdown_root { position: relative; display: inline-flex; align-items: center; height: 32px; padding: 0 6px; border-radius: var(--ds-shape-tag); }
+  .ds-days .rdp-dropdown { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; } .ds-days .rdp-dropdown option { background: var(--ds-raised); color: var(--ds-fg); } .ds-days .rdp-dropdown_root:focus-within { outline: var(--ds-ring) var(--ds-focus); } .ds-days .rdp-dropdown_root svg { width: 16px; height: 16px; color: var(--ds-muted); }
+  @media (hover: hover) { .ds-days .rdp-dropdown_root:hover { background: var(--ds-hover); } }
+  @media (pointer: coarse) { .ds-days { --d: 44px; } .ds-days .rdp-day { padding: 0; } .ds-days .rdp-day_button { height: 44px; } }
+
+  .ds-days-pop { padding: 12px; max-width: var(--available-width); max-height: var(--available-height); overflow: auto; } .ds-days-foot { display: flex; justify-content: space-between; margin-top: 6px; }
+  .ds-period { display: flex; gap: 20px; } .ds-period-list { display: grid; align-content: start; gap: 2px; min-width: 140px; padding-right: 12px; border-right: 1px solid var(--ds-line); }
+  .ds-period-item { min-height: 36px; padding: 0 10px; cursor: pointer; white-space: nowrap; color: var(--ds-muted); border-radius: var(--ds-shape-tag); } .ds-period-item[aria-pressed='true'] { background: var(--ds-hover); color: var(--ds-fg); } @media (hover: hover) { .ds-period-item:hover { color: var(--ds-fg); background: var(--ds-hover); } }
+  .ds-time::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; } .ds-field-box:has(.ds-time) { position: relative; } .ds-time::-webkit-datetime-edit { padding: 0; position: relative; z-index: 1; width: fit-content; flex: none; }
+  @media (max-width: 639px) { .ds-period { flex-direction: column; gap: 12px; } .ds-period-list { display: flex; overflow-x: auto; border-right: 0; padding: 0 0 8px; scrollbar-width: none; max-width: calc(var(--d, 44px) * 7); } .ds-period-item { min-height: 40px; flex: none; } }
+}

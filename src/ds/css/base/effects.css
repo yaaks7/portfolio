@@ -1,0 +1,9 @@
+/* Edge light, voice ring, view wave, picture being made, first screen. */
+@layer components {
+  .ds-edge { position: relative; min-width: 0; }
+  .ds-edge-light { position: absolute; inset: 0; pointer-events: none; z-index: 1; } .ds-edge-light canvas { position: absolute; max-width: none; }
+  .ds-ring { position: relative; display: inline-block; flex: none; width: var(--ds-face-size); height: var(--ds-face-size); max-width: 100%; } .ds-ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-ring[data-state='off'] { opacity: .4; }
+  .ds-wave { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; } .ds-wave-view { grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); outline: 0; } .ds-wave-view[data-new] { z-index: 1; background: var(--ds-bg); } .ds-wave > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; } .ds-wave:not([data-running]) > canvas { display: none; }
+  .ds-reveal { position: relative; overflow: hidden; background: var(--ds-surface); border-radius: min(var(--ds-shape-panel), 20px); display: grid; align-items: center; } .ds-reveal :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .ds-reveal img:not([data-ready]) { visibility: hidden; }
+  .ds-scene { position: relative; overflow: hidden; min-height: min(82svh, 760px); padding: clamp(40px, 8vw, 104px) 0 clamp(200px, 26vw, 300px); } .ds-scene[data-low] { min-height: 0; padding-block: clamp(40px, 5vw, 72px) clamp(200px, 15vw, 220px); } .ds-scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-scene-words { position: relative; width: fit-content; max-width: 100%; }
+}

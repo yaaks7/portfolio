@@ -1,0 +1,27 @@
+/* Page defaults, text helpers, focus. No color, font or radius is decided in these files: only tokens. */
+@layer components {
+  [data-style] {
+    background: var(--ds-bg); color: var(--ds-fg);
+    font: 400 var(--ds-text-body)/1.45 var(--ds-font-ui);
+    font-variant-numeric: lining-nums tabular-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    accent-color: var(--ds-action); -webkit-tap-highlight-color: transparent;
+  }
+  /* `ds-off` goes around the pages that a project had before, until they are moved. */
+  [data-style] :where(h1, h2, h3, h4, p, figure, ul, ol):not(:where(.ds-off *)) { margin: 0; }
+  [data-style] :where(*, *::before, *::after) { box-sizing: border-box; }
+  [data-style] ::selection { background: var(--ds-action); color: var(--ds-on-action); }
+  :where(.ds-title-1, .ds-title-2, .ds-title-3) { text-wrap: balance; }
+  :where(.ds-reading) { max-width: var(--ds-size-measure); text-wrap: pretty; }
+  .ds-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [data-style] { --ds-ring: 2px solid; }
+  [data-style] :where(:focus-visible) { outline: var(--ds-ring) var(--ds-focus); outline-offset: 2px; }
+  /* In running text, figures of equal width also push the full stop and the comma apart. */
+  .ds-reading, .ds-prose { font-variant-numeric: lining-nums proportional-nums; } .ds-prose table { font-variant-numeric: lining-nums tabular-nums; }
+  [data-style] :where(button, input, textarea, select):not(:where(.ds-off *)) { font: inherit; font-variant-numeric: inherit; letter-spacing: inherit; color: inherit; }
+  [data-style] :where(button):not(:where(.ds-off *)) { background: none; border: 0; padding: 0; text-align: inherit; }
+  [data-style] :where(svg) { flex: none; }
+  .ds-list-reset { list-style: none; padding: 0; }
+  .ds-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Scrollbars and the caret belong to the page too. */
+  [data-style] { scrollbar-color: var(--ds-edge) transparent; caret-color: var(--ds-focus); }
+}

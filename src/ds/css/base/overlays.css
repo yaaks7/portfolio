@@ -1,0 +1,78 @@
+/* Everything that floats. One recipe: raised background, edge line, one shadow. */
+@layer components {
+  [data-style] { --ds-pop-radius: min(var(--ds-shape-field), 16px); --ds-pop-inner: max(0px, calc(var(--ds-pop-radius) - 6px)); }
+  .ds-layer { z-index: var(--ds-z-menu); outline: 0; }
+  .ds-layer-tip { z-index: var(--ds-z-tip); }
+  /* Raised panels are lighter than the page, so what is under the pointer has to be stronger. */
+  .ds-pop, .ds-dialog, .ds-drawer { --ds-hover: color-mix(in srgb, var(--ds-fg) 11%, var(--ds-raised)); }
+  .ds-pop {
+    background: var(--ds-raised); color: var(--ds-fg); border: 1px solid var(--ds-edge); border-radius: var(--ds-pop-radius); box-shadow: var(--ds-shadow-float); outline: 0;
+    font-size: var(--ds-text-body); line-height: 1.45; transform-origin: var(--transform-origin);
+    transition: opacity var(--ds-duration-fast) var(--ds-ease-out), transform var(--ds-duration-fast) var(--ds-ease-out);
+  }
+  .ds-pop:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: translateY(-4px); }
+  .ds-pop[data-side='top']:is([data-starting-style], [data-ending-style]) { transform: translateY(4px); }
+  .ds-pop[data-instant] { transition: none; }
+  .ds-popover { max-width: var(--available-width); max-height: var(--available-height); overflow-y: auto; padding: 18px 20px; }
+  .ds-popover .ds-title-4 { margin: 0 0 6px; }
+  .ds-popover-body { color: var(--ds-fg); }
+  .ds-tip { max-width: 260px; padding: 6px 10px; background: var(--ds-action); color: var(--ds-on-action); border-radius: min(var(--ds-shape-field), 8px); font-size: var(--ds-text-small); line-height: 1.35; transition: opacity var(--ds-duration-fast); }
+  .ds-tip:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+
+  .ds-scrim { position: fixed; inset: 0; z-index: var(--ds-z-dialog); background: var(--ds-scrim); opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity var(--ds-duration-base) var(--ds-ease-out); }
+  .ds-scrim:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  .ds-scrim[data-dense] { background: color-mix(in srgb, var(--ds-bg) 94%, transparent); }
+
+  .ds-dialog-view { position: fixed; inset: 0; z-index: var(--ds-z-dialog); display: grid; place-items: center; padding: 24px; overflow: hidden; }
+  .ds-dialog {
+    position: relative; display: flex; flex-direction: column; width: 100%; max-width: var(--ds-size-dialog); max-height: min(100%, 820px); outline: 0;
+    background: var(--ds-raised); color: var(--ds-fg); border: 1px solid var(--ds-line); border-radius: var(--ds-shape-panel); box-shadow: var(--ds-shadow-float);
+    transition: opacity var(--ds-duration-base) var(--ds-ease-out), transform var(--ds-duration-base) var(--ds-ease-out);
+  }
+  .ds-dialog[data-size='sm'] { max-width: var(--ds-size-dialog-sm); }
+  .ds-dialog[data-size='lg'] { max-width: var(--ds-size-dialog-lg); }
+  .ds-dialog:is([data-starting-style], [data-ending-style]) { opacity: 0; transform: translateY(12px); }
+  .ds-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 28px 0; }
+  .ds-dialog-head > .ds-btn { margin: -6px -12px 0 0; }
+  .ds-dialog-about { margin-top: 8px; color: var(--ds-muted); text-wrap: pretty; }
+  .ds-dialog-failed { margin-top: 12px; color: var(--ds-alert); }
+  .ds-dialog-body { padding: 20px 28px 4px; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; outline: 0; }
+  .ds-dialog-body:last-child { padding-bottom: 28px; }
+  .ds-dialog-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 24px 28px 24px; }
+  @media (max-width: 639px) {
+    .ds-dialog-view { padding: 16px; }
+    .ds-dialog-head { padding: 20px 20px 0; } .ds-dialog-body { padding: 18px 20px 4px; } .ds-dialog-foot { padding: 20px; }
+    .ds-dialog-foot > .ds-btn { flex: 1; min-width: 0; height: auto; min-height: 44px; white-space: normal; text-align: center; line-height: 1.2; padding-block: 8px; }
+  }
+
+  .ds-drawer-view { position: fixed; inset: 0; z-index: var(--ds-z-dialog); display: flex; justify-content: flex-end; overflow: hidden; }
+  .ds-drawer-view[data-from='left'] { justify-content: flex-start; }
+  .ds-drawer-view[data-from='bottom'] { align-items: flex-end; }
+  .ds-drawer {
+    display: flex; flex-direction: column; max-width: calc(100vw - 40px); height: 100%; outline: 0;
+    background: var(--ds-raised); color: var(--ds-fg); border: 0 solid var(--ds-line); border-left-width: 1px; box-shadow: var(--ds-shadow-float);
+    transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
+    transition: transform var(--ds-duration-slow) var(--ds-ease-out);
+  }
+  .ds-drawer[data-from='left'] { border-width: 0 1px 0 0; }
+  .ds-drawer[data-from='bottom'] { width: 100%; max-width: 720px; margin-inline: auto; height: auto; max-height: calc(100dvh - 48px); border-width: 1px 1px 0; border-radius: var(--ds-shape-panel) var(--ds-shape-panel) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .ds-drawer[data-swiping] { transition-duration: 0ms; }
+  .ds-drawer:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
+  .ds-drawer[data-from='left']:is([data-starting-style], [data-ending-style]) { transform: translateX(-100%); }
+  .ds-drawer[data-from='bottom']:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
+  .ds-drawer-grip { width: 40px; height: 3px; margin: 10px auto -6px; background: var(--ds-edge); border-radius: 9px; flex: none; }
+  .ds-drawer .ds-dialog-foot { border-top: 1px solid var(--ds-line); margin-top: 20px; padding-block: 16px; }
+
+  .ds-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+  .ds-shot { display: block; width: 100%; aspect-ratio: 1; cursor: zoom-in; border-radius: var(--ds-shape-tag); overflow: hidden; }
+  .ds-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity var(--ds-duration-fast); }
+  @media (hover: hover) { .ds-shot:hover img { opacity: .82; } }
+  /* The page behind must not show through a picture. */
+  .ds-lightbox { background: var(--ds-bg); position: fixed; inset: 0; z-index: var(--ds-z-dialog); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 16px; outline: 0; color: var(--ds-fg); transition: opacity var(--ds-duration-base); }
+  .ds-lightbox:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  .ds-lightbox header { display: flex; justify-content: space-between; align-items: center; }
+  .ds-lightbox figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 12px; padding: 12px 0; min-height: 0; }
+  .ds-lightbox figure img { max-width: 100%; max-height: 100%; object-fit: contain; min-height: 0; }
+  .ds-lightbox figcaption { color: var(--ds-muted); max-width: 60ch; text-align: center; }
+  .ds-lightbox footer { display: flex; justify-content: center; gap: 8px; }
+}

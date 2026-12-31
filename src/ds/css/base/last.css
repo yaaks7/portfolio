@@ -1,0 +1,19 @@
+/* Loaded after everything else: what the `font` shorthand resets, reduced motion, forced colors. */
+@layer components {
+  /* The `font` shorthand resets the figures, so set them again. */
+  .ds-btn, .ds-segment, .ds-note-title, .ds-table-sort { font-variant-numeric: lining-nums tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-face *, .ds-message *, .ds-message *::after, .ds-loader, .ds-loader *, .ds-skeleton { animation: none !important; }
+    .ds-progress-fill[data-indeterminate], .ds-progress-ring[data-wait] svg { animation-duration: 6s; }
+    [data-style] :where(.ds-pop, .ds-dialog, .ds-drawer, .ds-toast, .ds-accordion-panel, .ds-work-panel, .ds-tab-line, .ds-switch-thumb, .ds-lightbox) { transition-duration: 1ms !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-wave-view[data-new] { animation: ds-appear 160ms linear; } }
+  @keyframes ds-appear { from { opacity: 0; } }
+  @media (forced-colors: active) {
+    .ds-edge-light, .ds-scene > canvas { display: none; }
+    .ds-chart-matter { display: none; } .ds-chart[data-painted] .ds-chart-line { opacity: 1; stroke: CanvasText; }
+    :is(.ds-check, .ds-radio, .ds-switch)[data-checked], .ds-toggle[data-pressed], .ds-page[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .ds-segment[data-pressed] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  }
+}

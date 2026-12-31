@@ -1,0 +1,148 @@
+/* Generated from tokens/*.json by tools/build-tokens.mjs. Do not edit. */
+[data-style="limbe"] {
+  --ds-font-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  --ds-font-reading: 'Libre Caslon Text', Georgia, serif;
+  --ds-font-ui: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --ds-display-stretch: normal;
+  --ds-text-figure: clamp(56px, 7.2vw, 104px);
+  --ds-text-title-1: clamp(44px, 5.3vw, 76px);
+  --ds-text-title-2: 38px;
+  --ds-text-title-3: 26px;
+  --ds-text-title-4: 17px;
+  --ds-text-body: 15px;
+  --ds-text-reading: 17px;
+  --ds-text-small: 14px;
+  --ds-text-code: 15px;
+  --ds-shape-control: 0px;
+  --ds-shape-field: 0px;
+  --ds-shape-panel: 0px;
+  --ds-shape-tag: 0px;
+  --ds-shape-stroke: 1px;
+  --ds-shape-strong: 500;
+  --ds-chart-head: over;
+  --ds-chart-bar: 24px;
+  --ds-chart-bar-share: .76;
+  --ds-chart-area: color-mix(in srgb, var(--ds-series-1) 12%, transparent);
+  --ds-chart-ink-1: var(--ds-series-1);
+  --ds-chart-ink-2: var(--ds-series-2);
+  --ds-chart-ink-3: var(--ds-series-3);
+  --ds-chart-ink-4: var(--ds-series-4);
+  --ds-chart-ink-5: var(--ds-series-5);
+  color-scheme: light;
+  --ds-shadow-float: 0 24px 56px -20px rgb(14 15 20 / .32);
+  --ds-bg: #F6F6F4;
+  --ds-surface: #FCFCFB;
+  --ds-raised: #FFFFFF;
+  --ds-fg: #0E0F14;
+  --ds-muted: #5F6068;
+  --ds-faint: #96979D;
+  --ds-line: #D3D3D3;
+  --ds-edge: #7C7D85;
+  --ds-action: #0E0F14;
+  --ds-action-hover: #33353F;
+  --ds-on-action: #F6F6F4;
+  --ds-hover: #EAEAE7;
+  --ds-accent: #2438A0;
+  --ds-accent-soft: #E4E8F8;
+  --ds-alert: #A83A00;
+  --ds-alert-fill: #B23E00;
+  --ds-on-alert: #FFFFFF;
+  --ds-alert-soft: #F9E6DA;
+  --ds-focus: #2438A0;
+  --ds-matter: #1C2C78;
+  --ds-scrim: #0E0F1466;
+  --ds-series-1: #2F49BD;
+  --ds-series-2: #0F8F78;
+  --ds-series-3: #7A3FC0;
+  --ds-series-4: #B5730A;
+  --ds-series-5: #C2417A;
+  --ds-code-bg: #0B0C11;
+  --ds-code-fg: #F3F1EC;
+  --ds-code-muted: #8D8E98;
+  --ds-code-key: #A9BEFF;
+  --ds-code-value: #FFB98C;
+}
+@media (prefers-color-scheme: dark) {
+  [data-style="limbe"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --ds-shadow-float: 0 28px 64px -16px rgb(0 0 0 / .8);
+    --ds-bg: #050507;
+    --ds-surface: #0B0B0F;
+    --ds-raised: #121217;
+    --ds-fg: #F3F1EC;
+    --ds-muted: #A3A29E;
+    --ds-faint: #6A6A6E;
+    --ds-line: #2B2B2F;
+    --ds-edge: #6C6C72;
+    --ds-action: #F3F1EC;
+    --ds-action-hover: #D5D3CD;
+    --ds-on-action: #050507;
+    --ds-hover: #17171C;
+    --ds-accent: #A9BEFF;
+    --ds-accent-soft: #141B33;
+    --ds-alert: #FF9B5E;
+    --ds-alert-fill: #FF9B5E;
+    --ds-on-alert: #1A0B02;
+    --ds-alert-soft: #2A1509;
+    --ds-focus: #A9BEFF;
+    --ds-matter: #8FA9FF;
+    --ds-scrim: #000000B8;
+    --ds-series-1: #7590F0;
+    --ds-series-2: #1FA38C;
+    --ds-series-3: #9A6BD6;
+    --ds-series-4: #C98A2E;
+    --ds-series-5: #D0628C;
+    --ds-code-bg: #0B0C11;
+    --ds-code-fg: #F3F1EC;
+    --ds-code-muted: #8D8E98;
+    --ds-code-key: #A9BEFF;
+    --ds-code-value: #FFB98C;
+  }
+}
+[data-style="limbe"][data-mode="dark"] {
+  color-scheme: dark;
+  --ds-shadow-float: 0 28px 64px -16px rgb(0 0 0 / .8);
+  --ds-bg: #050507;
+  --ds-surface: #0B0B0F;
+  --ds-raised: #121217;
+  --ds-fg: #F3F1EC;
+  --ds-muted: #A3A29E;
+  --ds-faint: #6A6A6E;
+  --ds-line: #2B2B2F;
+  --ds-edge: #6C6C72;
+  --ds-action: #F3F1EC;
+  --ds-action-hover: #D5D3CD;
+  --ds-on-action: #050507;
+  --ds-hover: #17171C;
+  --ds-accent: #A9BEFF;
+  --ds-accent-soft: #141B33;
+  --ds-alert: #FF9B5E;
+  --ds-alert-fill: #FF9B5E;
+  --ds-on-alert: #1A0B02;
+  --ds-alert-soft: #2A1509;
+  --ds-focus: #A9BEFF;
+  --ds-matter: #8FA9FF;
+  --ds-scrim: #000000B8;
+  --ds-series-1: #7590F0;
+  --ds-series-2: #1FA38C;
+  --ds-series-3: #9A6BD6;
+  --ds-series-4: #C98A2E;
+  --ds-series-5: #D0628C;
+  --ds-code-bg: #0B0C11;
+  --ds-code-fg: #F3F1EC;
+  --ds-code-muted: #8D8E98;
+  --ds-code-key: #A9BEFF;
+  --ds-code-value: #FFB98C;
+}
+@layer components {
+  [data-style="limbe"] .ds-figure { font-family: var(--ds-font-display); font-size: var(--ds-text-figure); line-height: 1; letter-spacing: -.025em; font-weight: 400; font-stretch: var(--ds-display-stretch); }
+  [data-style="limbe"] .ds-title-1 { font-family: var(--ds-font-display); font-size: var(--ds-text-title-1); line-height: 1; letter-spacing: -.025em; font-weight: 400; font-stretch: var(--ds-display-stretch); }
+  [data-style="limbe"] .ds-title-2 { font-family: var(--ds-font-display); font-size: var(--ds-text-title-2); line-height: 1.1; letter-spacing: -.015em; font-weight: 400; font-stretch: var(--ds-display-stretch); }
+  [data-style="limbe"] .ds-title-3 { font-family: var(--ds-font-display); font-size: var(--ds-text-title-3); line-height: 1.2; letter-spacing: -.005em; font-weight: 400; font-stretch: var(--ds-display-stretch); }
+  [data-style="limbe"] .ds-title-4 { font-family: var(--ds-font-ui); font-size: var(--ds-text-title-4); line-height: 1.35; letter-spacing: 0; font-weight: 500; }
+  [data-style="limbe"] .ds-body { font-family: var(--ds-font-ui); font-size: var(--ds-text-body); line-height: 1.45; letter-spacing: 0; font-weight: 400; }
+  [data-style="limbe"] .ds-reading { font-family: var(--ds-font-reading); font-size: var(--ds-text-reading); line-height: 1.65; letter-spacing: 0; font-weight: 400; }
+  [data-style="limbe"] .ds-small { font-family: var(--ds-font-ui); font-size: var(--ds-text-small); line-height: 1.45; letter-spacing: 0; font-weight: 400; }
+  [data-style="limbe"] .ds-code { font-family: var(--ds-font-mono); font-size: var(--ds-text-code); line-height: 1.75; letter-spacing: 0; font-weight: 400; }
+}

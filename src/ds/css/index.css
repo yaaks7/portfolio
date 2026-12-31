@@ -1,0 +1,26 @@
+/* Written by the install script with the styles and modules of this project. Import it once, after Tailwind. */
+@import './generated/base.tokens.css';
+@import './generated/limbe.fonts.css';
+@import './generated/limbe.tokens.css';
+@import './base/root.css';
+@import './base/actions.css';
+@import './base/overlays.css';
+@import './base/forms.css';
+@import './base/navigation.css';
+@import './base/structure.css';
+@import './base/data.css';
+@import './base/feedback.css';
+@import './base/dates.css';
+@import './base/code.css';
+@import './base/charts.css';
+@import './base/agent.css';
+@import './base/effects.css';
+@import './base/organization.css';
+@import './base/learning.css';
+@import './base/media.css';
+@import './base/social.css';
+@import './base/shop.css';
+@import './base/site.css';
+@import './base/docs.css';
+@import './limbe.css';
+@import './base/last.css';

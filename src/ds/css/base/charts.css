@@ -1,0 +1,61 @@
+/* Shared parts of every chart. */
+@layer components {
+  /* Chart */
+  .ds-chart { --in: var(--ds-chart-edge, 28px); width: 100%; min-width: 0; }
+  .ds-chart-box { position: relative; width: 100%; overflow: clip; overflow-clip-margin: 4px; }
+  .ds-chart-matter { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ds-chart-svg { position: absolute; inset: 0; overflow: visible; }
+  .ds-chart-line { fill: none; stroke: var(--ds-matter); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+  .ds-chart[data-tone='alert'] .ds-chart-line { stroke: var(--ds-alert); }
+  .ds-chart[data-painted] .ds-chart-line { opacity: 0; }
+  .ds-chart-grid { stroke: var(--ds-line); shape-rendering: crispEdges; }
+  .ds-chart-cursor { stroke: var(--ds-fg); shape-rendering: crispEdges; }
+  .ds-chart-dot { fill: var(--ds-bg); stroke: var(--ds-fg); stroke-width: 2; }
+  .ds-chart-tick, .ds-chart-x { position: absolute; font-size: var(--ds-text-small); color: var(--ds-muted); white-space: nowrap; }
+  .ds-chart-tick { right: 16px; transform: translateY(-50%); }
+  .ds-chart-goal { position: absolute; transform: translateY(calc(-100% - 6px)); font-size: var(--ds-text-small); white-space: nowrap; pointer-events: none; } .ds-chart-goal[data-under] { transform: translateY(6px); }
+  .ds-chart[data-signature] .ds-chart-goal:not([data-end]) { padding-left: var(--in); } .ds-chart[data-signature] .ds-chart-x { bottom: 12px; } .ds-chart[data-signature] .ds-chart-x[data-up] { bottom: 40px; } .ds-chart[data-signature] .ds-chart-x[data-side='start'] { margin-left: var(--in); } .ds-chart[data-signature] .ds-chart-note[data-under] { left: var(--in) !important; bottom: 12px; }
+  .ds-chart[data-signature] :is(.ds-chart-tick, .ds-chart-mark, .ds-chart-goal, .ds-chart-x, .ds-chart-head :is(.ds-stat-label, .ds-stat-note)) { text-shadow: 0 0 3px var(--ds-bg), 0 0 3px var(--ds-bg), 0 0 8px var(--ds-bg); }
+  .ds-chart-x { bottom: 0; transform: translateX(-50%); }
+  .ds-chart-x[data-up] { bottom: 28px; }
+  .ds-chart-x[data-side='start'] { transform: none; }
+  .ds-chart-x[data-side='end'] { transform: translateX(-100%); }
+  .ds-chart-mark { position: absolute; transform: translate(-50%, calc(-100% - 12px)); font-size: var(--ds-text-small); white-space: nowrap; pointer-events: none; }
+  .ds-chart:not([data-signature]) .ds-chart-mark { text-shadow: 0 0 2px var(--ds-bg), 0 0 2px var(--ds-bg), 0 0 3px var(--ds-bg), 0 0 4px var(--ds-bg); }
+  .ds-chart-pin { stroke: var(--ds-fg); stroke-width: 1; stroke-dasharray: 3 3; } .ds-chart-mark[data-pin] { transform: translate(-50%, calc(-100% - 28px)); } .ds-chart-mark[data-under] { transform: translate(-50%, 7px); }
+  .ds-chart-tip { position: absolute; z-index: 2; transform: translateX(12px); display: grid; gap: 2px; padding: 8px 12px; background: var(--ds-raised); border: 1px solid var(--ds-edge); border-radius: min(var(--ds-shape-field), 8px); font-size: var(--ds-text-small); white-space: nowrap; pointer-events: none; }
+  .ds-chart-tip span { color: var(--ds-muted); }
+  .ds-chart-tip strong { font-weight: var(--ds-shape-strong); }
+  .ds-chart-tip[data-flip] { transform: translateX(calc(-100% - 12px)); }
+  .ds-chart-hit { position: absolute; inset: 0 auto 0 0; cursor: crosshair; touch-action: pan-y; }
+  .ds-chart .ds-chart-hit:focus-visible { outline-offset: -2px; }
+  .ds-chart-head { position: absolute; top: 24px; left: var(--in); pointer-events: none; }
+  .ds-chart-head :is(a, button) { pointer-events: auto; }
+  .ds-chart-note { position: absolute; left: var(--in); bottom: 12px; color: var(--ds-muted); pointer-events: none; } .ds-chart-note[data-under] { left: 0 !important; bottom: 0; }
+  .ds-chart-box[data-aside] .ds-chart-note:is(*, [data-under]) { left: var(--x0) !important; } .ds-chart-box[data-aside] .ds-chart-x[data-side='start'] { margin-left: 0 !important; } .ds-chart-box[data-aside] .ds-chart-goal { padding-left: 0 !important; }
+  .ds-chart-loading { position: absolute; inset: auto 84px 20px 0; height: 45%; }
+  .ds-chart-loading .ds-skeleton { width: 100%; height: 100%; clip-path: polygon(0 80%, 18% 62%, 34% 70%, 55% 34%, 70% 8%, 82% 40%, 100% 24%, 100% 100%, 0 100%); }
+  @container ds-frame (max-width: 860px) { .ds-chart { --in: var(--ds-chart-edge, 20px); } .ds-chart-head { top: 20px; } }
+}
+
+/* Every chart but the signature one. */
+@layer components {
+  .ds-plot-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; min-height: 32px; margin-bottom: 8px; } .ds-plot-top > figcaption:not(.ds-sr):has(+ .ds-btn) { flex: 1; min-width: 0; } .ds-plot-top > .ds-btn { margin-left: auto; z-index: 1; } .ds-cell > .ds-plot > .ds-plot-top { margin-top: -4px; }
+  .ds-plot-top:not(:has(> :not(.ds-sr))) { min-height: 0; margin: 0; }
+  .ds-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--ds-text-small); color: var(--ds-muted); } .ds-legend li { display: flex; align-items: center; gap: 7px; } .ds-legend i, .ds-tip-row i { width: 9px; height: 9px; border-radius: min(var(--ds-shape-tag), 3px); }
+  .ds-plot-box { position: relative; } .ds-plot .ds-chart-box { margin-top: -8px; } .ds-plot-box > svg, .ds-heat { display: block; cursor: crosshair; touch-action: pan-y; } .ds-plot-box > svg:focus-visible { outline-offset: 4px; }
+  .ds-plot-state { display: grid; align-items: center; } .ds-plot-wait { display: flex; align-items: flex-end; } .ds-plot-wait .ds-skeleton { width: 100%; height: 82%; clip-path: polygon(0 72%, 7% 72%, 7% 100%, 15.5% 100%, 15.5% 40%, 22.5% 40%, 22.5% 100%, 31% 100%, 31% 56%, 38% 56%, 38% 100%, 46.5% 100%, 46.5% 18%, 53.5% 18%, 53.5% 100%, 62% 100%, 62% 34%, 69% 34%, 69% 100%, 77.5% 100%, 77.5% 0, 84.5% 0, 84.5% 100%, 93% 100%, 93% 26%, 100% 26%, 100% 100%, 0 100%); }
+  .ds-plot-table { overflow: auto; } .ds-plot-table thead th { position: sticky; top: 0; background: var(--ds-bg); } .ds-plot-table .ds-table tbody :is(th, td) { height: 36px; white-space: nowrap; }
+  .ds-axis { fill: var(--ds-muted); font-size: 13px; } .ds-axis[data-now] { fill: var(--ds-fg); font-weight: 600; } .ds-series-name { fill: var(--ds-fg); } .ds-series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .ds-dot { stroke: var(--ds-bg); stroke-width: 2; }
+  .ds-goal { stroke: var(--ds-fg); stroke-dasharray: 4 4; shape-rendering: crispEdges; } .ds-goal-name { fill: var(--ds-fg); paint-order: stroke; stroke: var(--ds-bg); stroke-width: 4px; } .ds-chart-grid[data-zero] { stroke: var(--ds-edge); }
+  .ds-ink { color: var(--ds-fg); } .ds-area { position: absolute; inset: 0; background: var(--ds-chart-area); } .ds-area + svg { position: relative; }
+  .ds-bar { position: absolute; top: 0; width: max(min(var(--n) * (var(--ds-chart-bar) + var(--gap)), var(--step) * var(--ds-chart-bar-share)), min(var(--step) * .16, 56px)); translate: -50% 0; pointer-events: none; } .ds-bar > i { position: absolute; width: calc(100% / var(--n) - var(--gap)); background: var(--ds-chart-ink-1); } .ds-bar[data-tone='back'] > i { opacity: .38; } .ds-bar-under { fill: var(--ds-hover); }
+  .ds-tip-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; } .ds-tip-row:not(:has(i)) { grid-template-columns: 1fr auto; gap: 16px; } .ds-chart-tip .ds-tip-row strong { text-align: right; }
+  .ds-bars { display: grid; gap: 14px; } .ds-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 16px; } .ds-bars-value { font-weight: var(--ds-shape-strong); } .ds-bars-track { grid-column: 1 / -1; } .ds-bars-track > span { display: flex; gap: 2px; } .ds-bars-track i { display: block; height: 8px; min-width: 1px; background: var(--ds-chart-ink-1); } .ds-bars-track > i + i { margin-top: 2px; } .ds-bars li[data-tone='back'] { color: var(--ds-muted); } .ds-bars li[data-tone='back'] i { opacity: .38; }
+  .ds-spark { display: inline-block; vertical-align: middle; } .ds-spark polyline { fill: none; stroke: var(--ds-muted); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; } .ds-spark circle { fill: var(--ds-fg); } .ds-spark[data-tone='alert'] circle { fill: var(--ds-alert); }
+  .ds-share { display: flex; gap: 2px; height: 20px; margin-bottom: 14px; } .ds-share i { flex-basis: 3px; border-radius: min(var(--ds-shape-tag), 3px); } .ds-share-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 3.2em; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ds-line); } .ds-share-list li:first-child { border: 0; } .ds-share-list i { width: 9px; height: 9px; border-radius: min(var(--ds-shape-tag), 3px); } .ds-share-list :is(small, span:nth-of-type(2)) { color: var(--ds-muted); } .ds-share-list small { font-size: var(--ds-text-small); } .ds-share-list strong { font-weight: var(--ds-shape-strong); text-align: right; }
+  .ds-gauge { position: relative; max-width: 100%; text-align: center; } .ds-gauge svg { display: block; width: 100%; overflow: visible; } .ds-gauge path { fill: none; stroke-width: 5; } .ds-gauge-track { stroke: var(--ds-line); } .ds-gauge-fill { stroke: var(--ds-fg); } .ds-gauge-limit { stroke: var(--ds-fg); stroke-width: 2; } .ds-gauge[data-over] .ds-gauge-fill { stroke: var(--ds-alert); } .ds-gauge[data-over] .ds-title-2 { color: var(--ds-alert); }
+  .ds-gauge-words { margin-top: -50%; padding-bottom: 6px; } .ds-gauge-words .ds-small { color: var(--ds-muted); }
+  .ds-heat { position: relative; display: grid; gap: 2px; } .ds-heat-row { display: grid; grid-template-columns: calc(var(--first) - 2px) repeat(var(--cols), minmax(0, 1fr)); gap: 2px; align-items: center; font-size: 13px; } .ds-heat-row > span { color: var(--ds-muted); white-space: nowrap; } .ds-heat-row:not(.ds-heat-foot) > span { overflow: hidden; text-overflow: ellipsis; } .ds-heat-row > i { height: 30px; display: grid; place-items: center; font-style: normal; border-radius: min(var(--ds-shape-tag), 4px); color: var(--ds-fg); } .ds-heat-row > i[data-strong] { color: var(--ds-bg); } .ds-heat-row > i[data-none] { box-shadow: inset 0 0 0 1px var(--ds-line); } .ds-heat-row > i[data-at] { outline: 2px solid var(--ds-fg); outline-offset: -1px; z-index: 1; } .ds-heat-foot { height: 24px; } .ds-heat-foot > span { text-align: center; }
+  .ds-candle { stroke: var(--ds-fg); fill: var(--ds-fg); shape-rendering: crispEdges; } .ds-candle[data-up] rect { fill: var(--ds-bg); }
+}

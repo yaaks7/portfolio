@@ -1,0 +1,49 @@
+/* Limbe: square, thin, dark. The crosses mark where the lines of the frame meet. */
+@layer components {
+  [data-style='limbe'] .ds-frame::before, [data-style='limbe'] .ds-row::before {
+    --x: color-mix(in srgb, var(--ds-fg) 62%, transparent);
+    content: ''; position: absolute; z-index: 1; pointer-events: none; inset: -6px;
+    background:
+      linear-gradient(var(--x) 0 0) 0 5px / 11px 1px, linear-gradient(var(--x) 0 0) 5px 0 / 1px 11px,
+      linear-gradient(var(--x) 0 0) 100% 5px / 11px 1px, linear-gradient(var(--x) 0 0) calc(100% - 5px) 0 / 1px 11px;
+    background-repeat: no-repeat;
+  }
+  [data-style='limbe'] .ds-row::before { inset: -6px -6px auto; height: 11px; }
+  [data-style='limbe'] .ds-frame::before {
+    background:
+      linear-gradient(var(--x) 0 0) 0 5px / 11px 1px, linear-gradient(var(--x) 0 0) 5px 0 / 1px 11px,
+      linear-gradient(var(--x) 0 0) 100% 5px / 11px 1px, linear-gradient(var(--x) 0 0) calc(100% - 5px) 0 / 1px 11px,
+      linear-gradient(var(--x) 0 0) 0 calc(100% - 5px) / 11px 1px, linear-gradient(var(--x) 0 0) 5px 100% / 1px 11px,
+      linear-gradient(var(--x) 0 0) 100% calc(100% - 5px) / 11px 1px, linear-gradient(var(--x) 0 0) calc(100% - 5px) 100% / 1px 11px;
+    background-repeat: no-repeat;
+  }
+  [data-style='limbe'] .ds-row:first-child::before { display: none; }
+  [data-style='limbe'] .ds-cell[data-tone='alert'] { box-shadow: inset 0 0 0 1px var(--ds-alert); }
+  [data-style='limbe'] .ds-frame-in { position: relative; }
+  [data-style='limbe'] .ds-stat:not([data-hero]) { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; column-gap: 16px; max-width: 420px; }
+  [data-style='limbe'] .ds-stat-label { flex-basis: 100%; }
+  [data-style='limbe'] .ds-stat:not([data-hero]) .ds-stat-note { padding-bottom: 5px; }
+
+  [data-style='limbe'] .ds-loader { border-radius: 50%; background: conic-gradient(from 0deg, transparent 20%, currentColor); mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); animation: ds-turn .8s linear infinite; }
+  @keyframes ds-turn { to { rotate: 1turn; } }
+
+  /* The disc covers the light: its color never changes with the mode. */
+  [data-style='limbe'] .ds-face { --ds-eyes: #F3F1EC; }
+  [data-style='limbe'] .ds-face-disc { display: block; inset: 20.5%; width: 59%; height: 59%; border-radius: 50%; background: #07070A; }
+  [data-style='limbe'] .ds-face-matter { z-index: 1; }
+  [data-style='limbe'] .ds-face-eyes { z-index: 2; }
+  [data-style='limbe'] .ds-face[data-state='thinking'] .ds-face-matter { animation: ds-turn 5s linear infinite; }
+
+  /* A window has the four crosses of a frame. */
+  [data-style='limbe'] .ds-showcase:not([data-kind='phone']) { position: relative; overflow: visible; } [data-style='limbe'] .ds-project-media > .ds-showcase { position: absolute; }
+  [data-style='limbe'] .ds-showcase:not([data-kind='phone'])::before {
+    --x: color-mix(in srgb, var(--ds-fg) 62%, transparent); content: ''; position: absolute; z-index: 1; pointer-events: none; inset: -6px;
+    background:
+      linear-gradient(var(--x) 0 0) 0 5px / 11px 1px, linear-gradient(var(--x) 0 0) 5px 0 / 1px 11px,
+      linear-gradient(var(--x) 0 0) 100% 5px / 11px 1px, linear-gradient(var(--x) 0 0) calc(100% - 5px) 0 / 1px 11px,
+      linear-gradient(var(--x) 0 0) 0 calc(100% - 5px) / 11px 1px, linear-gradient(var(--x) 0 0) 5px 100% / 1px 11px,
+      linear-gradient(var(--x) 0 0) 100% calc(100% - 5px) / 11px 1px, linear-gradient(var(--x) 0 0) calc(100% - 5px) 100% / 1px 11px;
+    background-repeat: no-repeat;
+  }
+  [data-style='limbe'] .ds-project-media[data-stage] { background: none; border: 1px solid var(--ds-line); }
+}
