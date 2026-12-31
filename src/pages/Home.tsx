@@ -1,17 +1,14 @@
-import { ButtonLink, Cell, CopyButton, Frame, KeyValue, Link, List, ListItem, Picture, Row, Stat, useMedia } from '@/ds'
+import { ButtonLink, CopyButton, KeyValue, Link, List, ListItem, Picture, Stat, useMedia } from '@/ds'
 import { BarChart, SeriesChart } from '@/ds/charts'
 import { Scene } from '@/ds/effects'
-import { Showcase, WorkGrid, WorkItem } from '@/ds/site'
 import { GridChart } from '@/components/grid-chart'
-import { ProjectCard } from '@/components/project-card'
+import { ProjectCard, ProjectGrid } from '@/components/project-card'
 import { HorizonChart, MEAN, percent } from '@/components/ofi-charts'
 import { Shell } from '@/components/Shell'
 import ofi from '@/data/deep-ofi.json'
 import { MARKET, QUINTILES } from '@/data/results'
-import { greeks, price } from '@/lib/black-scholes'
-import { CV, EMAIL, project, projectHref, type ProjectId } from '@/site'
-
-const item = (id: ProjectId) => { const { title, text } = project(id); return { level: 2 as const, href: projectHref(id), title, text } }
+import { price } from '@/lib/black-scholes'
+import { CV, EMAIL, project, projectHref } from '@/site'
 
 // The case of the page of the project: S = 110, K = 140, two years, volatility 18%, rate 4%.
 const CASE = { s: 110, k: 140, t: 2, r: 0.04, v: 0.18, type: 'call' as const }
@@ -34,8 +31,8 @@ const SEEN = {
 }
 
 export function Home() {
-  // The width under which WorkGrid goes to one column.
-  const stacked = useMedia('(max-width: 760px)')
+  // The width under which ProjectGrid has one column.
+  const stacked = useMedia('(max-width: 767px)')
   return (
     <Shell current="/">
       <Scene low values={ofi.daily.lstm}>
@@ -43,57 +40,21 @@ export function Home() {
         <p className="mt-5 max-w-[34em] text-muted">Order flow, backtests and option pricing, from the raw data to the result. Each project says what worked and what did not.</p>
       </Scene>
 
-      {stacked ? (
-        <ul className="ds-list-reset mt-8 grid gap-12">
-          <ProjectCard id="deep-ofi" label={SEEN['deep-ofi']}><Horizons height={250} /></ProjectCard>
-          <ProjectCard id="grid-trading" label={SEEN['grid-trading']}><GridChart height={250} /></ProjectCard>
-          <ProjectCard id="options-pricing" label={SEEN['options-pricing']}><CallChart height={250} /></ProjectCard>
-          <ProjectCard id="ml-prediction" label={SEEN['ml-prediction']}><MarketChart height={400} /></ProjectCard>
-          <ProjectCard id="sentiment-analysis" label={SEEN['sentiment-analysis']}><ToneChart across height={250} /></ProjectCard>
-          <ProjectCard bare id="energy-optimization" label={SEEN['energy-optimization']}><img src="/img/harmoniq-interface.webp" alt="" width={1907} height={935} loading="lazy" className="block h-auto w-full" /></ProjectCard>
-        </ul>
-      ) : (
-        <WorkGrid>
-          <WorkItem {...item('deep-ofi')}>
-            <Showcase title="Deep Order Flow Imbalance" label={SEEN['deep-ofi']}>
-              <div className="p-6"><Frame>
-                <Row><Cell><Horizons height={300} /></Cell></Row>
-                <Row cols="repeat(3, minmax(0, 1fr))">
-                  <Cell><Stat label="LSTM" value={percent(MEAN.lstm)} note="mean out-of-sample R²" /></Cell>
-                  <Cell><Stat label="Linear model" value={percent(MEAN.linear)} note="solved exactly" /></Cell>
-                  <Cell><Stat label="Stocks where the LSTM leads" value="10 of 10" note="30 test days" /></Cell>
-                </Row>
-              </Frame></div>
-            </Showcase>
-          </WorkItem>
-          <WorkItem {...item('grid-trading')}>
-            <Showcase title="Grid Trading Backtester" label={SEEN['grid-trading']}>
-              <div className="p-8"><GridChart height={520} /></div>
-            </Showcase>
-          </WorkItem>
-          <WorkItem {...item('options-pricing')}>
-            <Showcase title="Options Pricing" width={680} label={SEEN['options-pricing']}>
-              <div className="grid gap-8 p-8">
-                <CallChart height={320} />
-                <KeyValue items={[{ label: 'Price at 110', value: price(CASE).toFixed(2) }, { label: 'Delta', value: greeks(CASE).delta.toFixed(3) }, { label: 'Vega', value: greeks(CASE).vega.toFixed(3) }]} />
-              </div>
-            </Showcase>
-          </WorkItem>
-          <WorkItem {...item('ml-prediction')}>
-            <Showcase title="ML Market Prediction" width={680} label={SEEN['ml-prediction']}>
-              <div className="p-8"><MarketChart height={440} /></div>
-            </Showcase>
-          </WorkItem>
-          <WorkItem {...item('sentiment-analysis')}>
-            <Showcase title="Financial News Sentiment" label={SEEN['sentiment-analysis']}>
-              <div className="p-8"><ToneChart height={480} /></div>
-            </Showcase>
-          </WorkItem>
-          <WorkItem {...item('energy-optimization')}>
-            <Showcase title="HarmoniQ" src="/img/harmoniq-interface.webp" label={SEEN['energy-optimization']} />
-          </WorkItem>
-        </WorkGrid>
-      )}
+      <ProjectGrid>
+        <ProjectCard wide id="deep-ofi" label={SEEN['deep-ofi']}>
+          <Horizons height={stacked ? 250 : 340} />
+          <div className="mt-6 hidden grid-cols-3 gap-6 border-t border-line pt-6 md:grid">
+            <Stat label="LSTM, mean out-of-sample R²" value={percent(MEAN.lstm)} />
+            <Stat label="Linear model, same measure" value={percent(MEAN.linear)} />
+            <Stat label="Stocks where the LSTM leads" value="10 of 10" />
+          </div>
+        </ProjectCard>
+        <ProjectCard id="grid-trading" label={SEEN['grid-trading']}><GridChart height={stacked ? 250 : 320} /></ProjectCard>
+        <ProjectCard id="options-pricing" label={SEEN['options-pricing']}><CallChart height={stacked ? 250 : 320} /></ProjectCard>
+        <ProjectCard id="ml-prediction" label={SEEN['ml-prediction']}><MarketChart height={400} /></ProjectCard>
+        <ProjectCard id="sentiment-analysis" label={SEEN['sentiment-analysis']}><ToneChart across={stacked} height={stacked ? 250 : 400} /></ProjectCard>
+        <ProjectCard wide bare id="energy-optimization" label={SEEN['energy-optimization']}><img src="/img/harmoniq-interface.webp" alt="" width={1907} height={935} loading="lazy" className="block h-auto w-full" /></ProjectCard>
+      </ProjectGrid>
 
       <section className="mt-16 grid gap-6 sm:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
         <h2 className="ds-title-2">Other projects</h2>
