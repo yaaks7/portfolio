@@ -1,3 +1,9 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/projects", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/academic", "destination": "/background", "permanent": true },
+    { "source": "/experience", "destination": "/background", "permanent": true },
+    { "source": "/certificates", "destination": "/background", "permanent": true }
+  ]
 }
