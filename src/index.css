@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+@import './ds/css/theme.css';
+@import './ds/css/index.css';
+@source not '../.design-system';
