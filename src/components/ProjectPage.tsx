@@ -1,6 +1,6 @@
 // The page of a project. Every one follows the same order: the result, what shows it, the question, how it was done, what is wrong with it, the next one.
 import type { ComponentProps, ReactNode } from 'react'
-import { Accordion, ButtonLink, KeyValue, List, ListItem, PageHeader } from '@/ds'
+import { Accordion, Badge, ButtonLink, KeyValue, List, ListItem, PageHeader } from '@/ds'
 import { NextPage } from '@/ds/site'
 import { nextProject, project, projectHref, type ProjectId } from '@/site'
 import { Shell } from './Shell'
@@ -16,7 +16,7 @@ export function ProjectPage({ id, result, links, note, children }: {
   const next = nextProject(id)
   return (
     <Shell current="/" note={note}>
-      <PageHeader size="lg" title={project(id).title} text={<span className="block max-w-measure">{result}</span>} actions={links.length > 0 && links.map((l) => <ButtonLink key={l.href} href={l.href} external>{l.label}</ButtonLink>)} />
+      <PageHeader size="lg" title={project(id).title} meta={project(id).stack.map((s) => <Badge key={s}>{s}</Badge>)} text={<span className="block max-w-measure">{result}</span>} actions={links.length > 0 && links.map((l) => <ButtonLink key={l.href} href={l.href} external>{l.label}</ButtonLink>)} />
       {children}
       <NextPage label="Next project" title={next.title} text={next.text} href={projectHref(next.id)} />
     </Shell>

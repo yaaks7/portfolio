@@ -19,16 +19,16 @@ export type ProjectId =
   | 'deep-ofi' | 'grid-trading' | 'options-pricing' | 'ml-prediction'
   | 'sentiment-analysis' | 'energy-optimization' | 'ml-optimization' | 'attention-comparator'
 
-/** In the order people should see them. `text` is one sentence: what the project shows. */
-export const PROJECTS: { id: ProjectId; title: string; text: string }[] = [
-  { id: 'deep-ofi', title: 'Deep Order Flow Imbalance', text: 'How much of a published LSTM result on order book data is left once the linear model is solved exactly. About half.' },
-  { id: 'grid-trading', title: 'Grid Trading Backtester', text: 'Tests a grid strategy on 12 assets. In 2024 it gains 78% on Google and loses 13% on the yen.' },
-  { id: 'options-pricing', title: 'Options Pricing', text: 'Prices the same option with four models and shows where the neural network drifts from Black-Scholes.' },
-  { id: 'ml-prediction', title: 'ML Market Prediction', text: 'Asks two models for the direction of the S&P 500 tomorrow. Always saying “up” does better.' },
-  { id: 'sentiment-analysis', title: 'Financial News Sentiment', text: 'Reads 2,521 articles with four sentiment models to see if tone predicts the return of the next day. It does not.' },
-  { id: 'energy-optimization', title: 'HarmoniQ', text: 'Models the grid of Hydro-Québec and finds the cheapest mix of five energy sources.' },
-  { id: 'ml-optimization', title: 'ML Optimization Algorithm', text: 'Trains a neural network without gradients, in C++ on the GPU.' },
-  { id: 'attention-comparator', title: 'AI Attention Comparator', text: 'Measures speed and attention in BERT, DistilBERT and RoBERTa on the same 100 headlines.' },
+/** In the order people should see them. `text` is one sentence: what the project shows. `stack` is what it is mostly made with. */
+export const PROJECTS: { id: ProjectId; title: string; text: string; stack: string[] }[] = [
+  { id: 'deep-ofi', title: 'Deep Order Flow Imbalance', text: 'How much of a published LSTM result on order book data is left once the linear model is solved exactly. About half.', stack: ['Python', 'PyTorch', 'Polars', 'statsmodels'] },
+  { id: 'grid-trading', title: 'Grid Trading Backtester', text: 'Tests a grid strategy on 12 assets. In 2024 it gains 78% on Google and loses 13% on the yen.', stack: ['Python', 'pandas', 'backtesting.py', 'Streamlit'] },
+  { id: 'options-pricing', title: 'Options Pricing', text: 'Prices the same option with four models and shows where the neural network drifts from Black-Scholes.', stack: ['Python', 'TensorFlow', 'FastAPI', 'React'] },
+  { id: 'ml-prediction', title: 'ML Market Prediction', text: 'Asks two models for the direction of the S&P 500 tomorrow. Always saying “up” does better.', stack: ['Python', 'scikit-learn', 'pandas', 'Streamlit'] },
+  { id: 'sentiment-analysis', title: 'Financial News Sentiment', text: 'Reads 2,521 articles with four sentiment models to see if tone predicts the return of the next day. It does not.', stack: ['Python', 'PyTorch', 'Transformers', 'SciPy'] },
+  { id: 'energy-optimization', title: 'HarmoniQ', text: 'Models the grid of Hydro-Québec and finds the cheapest mix of five energy sources.', stack: ['Python', 'PyPSA', 'HiGHS', 'FastAPI'] },
+  { id: 'ml-optimization', title: 'ML Optimization Algorithm', text: 'Trains a neural network without gradients, in C++ on the GPU.', stack: ['C++17', 'ArrayFire', 'GPU'] },
+  { id: 'attention-comparator', title: 'AI Attention Comparator', text: 'Measures speed and attention in BERT, DistilBERT and RoBERTa on the same 100 headlines.', stack: ['Python', 'PyTorch', 'Transformers', 'BertViz'] },
 ]
 
 export const project = (id: ProjectId) => PROJECTS.find((p) => p.id === id)!
