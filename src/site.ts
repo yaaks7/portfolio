@@ -27,7 +27,7 @@ export const PROJECTS: { id: ProjectId; title: string; text: string; note: strin
   { id: 'ml-prediction', title: 'ML Market Prediction', text: 'Asks two models for the direction of the S&P 500 tomorrow. Always saying “up” does better.', note: 'Machine learning, Streamlit app' },
   { id: 'sentiment-analysis', title: 'Financial News Sentiment', text: 'Reads 2,521 articles with four sentiment models to see if tone predicts the return of the next day. It does not.', note: 'NLP, event study' },
   { id: 'energy-optimization', title: 'HarmoniQ', text: 'Models the grid of Hydro-Québec and finds the cheapest mix of five energy sources.', note: 'Team project, network module' },
-  { id: 'ml-optimization', title: 'ML Optimization Algorithm', text: 'Trains a neural network with particle swarms instead of gradients, in C++ on the GPU.', note: 'C++17, ArrayFire' },
+  { id: 'ml-optimization', title: 'ML Optimization Algorithm', text: 'Trains a neural network without gradients, in C++ on the GPU.', note: 'C++17, ArrayFire' },
   { id: 'attention-comparator', title: 'AI Attention Comparator', text: 'Measures speed and attention in BERT, DistilBERT and RoBERTa on the same 100 headlines.', note: 'NLP, notebook' },
 ]
 

@@ -34,7 +34,16 @@ const router = createBrowserRouter([{
   HydrateFallback: () => null,
   children: [
     { path: '/', Component: Home },
+    { path: '/background', lazy: async () => ({ Component: (await import('./pages/Background')).Background }) },
+    { path: '/contact', lazy: async () => ({ Component: (await import('./pages/Contact')).Contact }) },
     { path: '/projects/deep-ofi', lazy: async () => ({ Component: (await import('./pages/projects/DeepOfi')).DeepOfi }) },
+    { path: '/projects/grid-trading', lazy: async () => ({ Component: (await import('./pages/projects/GridTrading')).GridTrading }) },
+    { path: '/projects/options-pricing', lazy: async () => ({ Component: (await import('./pages/projects/OptionsPricing')).OptionsPricing }) },
+    { path: '/projects/ml-prediction', lazy: async () => ({ Component: (await import('./pages/projects/MlPrediction')).MlPrediction }) },
+    { path: '/projects/sentiment-analysis', lazy: async () => ({ Component: (await import('./pages/projects/Sentiment')).Sentiment }) },
+    { path: '/projects/energy-optimization', lazy: async () => ({ Component: (await import('./pages/projects/Harmoniq')).Harmoniq }) },
+    { path: '/projects/ml-optimization', lazy: async () => ({ Component: (await import('./pages/projects/MlOptimization')).MlOptimization }) },
+    { path: '/projects/attention-comparator', lazy: async () => ({ Component: (await import('./pages/projects/Attention')).Attention }) },
     // Addresses of the first version of the site.
     ...['/projects', '/about'].map((path) => ({ path, element: <Navigate to="/" replace /> })),
     ...['/academic', '/experience', '/certificates'].map((path) => ({ path, element: <Navigate to="/background" replace /> })),

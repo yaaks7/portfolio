@@ -1,3 +1,4 @@
+import { PHONE, useMedia } from '@/ds'
 import { CandleChart } from '@/ds/charts'
 import usdjpy from '@/data/grid-usdjpy.json'
 
@@ -6,6 +7,7 @@ const DATA = DAYS.map((x, i) => ({ x, open: usdjpy.open[i], high: usdjpy.high[i]
 const LOW = usdjpy.levels[0], HIGH = usdjpy.levels[usdjpy.levels.length - 1]
 
 /** USD/JPY in 2024, with the lowest and the highest level of the grid that was tested on it. */
-export const GridChart = ({ height = 380, hideLabel }: { height?: number; hideLabel?: boolean }) => (
-  <CandleChart hideLabel={hideLabel} label="USD/JPY in 2024, one candle a day" height={height} data={DATA} levels={[{ value: HIGH, label: 'Top of the grid' }, { value: LOW, label: 'Bottom of the grid' }]} format={(v) => v.toFixed(2)} formatTick={(v) => v.toFixed(0)} xTicks={6} />
-)
+export function GridChart({ height = 380, hideLabel }: { height?: number; hideLabel?: boolean }) {
+  const phone = useMedia(PHONE), end = phone ? '' : ' of the grid'
+  return <CandleChart hideLabel={hideLabel} label="USD/JPY in 2024, one candle a day" height={height} data={DATA} levels={[{ value: HIGH, label: `Top${end}` }, { value: LOW, label: `Bottom${end}` }]} format={(v) => v.toFixed(2)} formatTick={(v) => v.toFixed(0)} xTicks={6} />
+}

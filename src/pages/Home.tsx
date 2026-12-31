@@ -21,7 +21,7 @@ export function Home() {
   return (
     <Shell current="/" note="The curve at the top is real: the out-of-sample R² of my order flow model on 30 days of trading, one point a day.">
       <Scene low values={ofi.daily.lstm}>
-        <h1 className="ds-title-1 max-w-[13em]">I build market models and measure what they are worth</h1>
+        <h1 className="ds-title-1 max-w-[14em]">I test market ideas on real data and report what holds up</h1>
         <p className="mt-5 max-w-[34em] text-muted">Order flow, backtests and option pricing, from the raw data to the result. Each project says what worked and what did not.</p>
       </Scene>
 
@@ -80,7 +80,6 @@ export function Home() {
             <p>I am also a former sound engineer who co-founded a recording studio, and a lifelong basketball player.</p>
           </div>
           <KeyValue items={[
-            { label: 'Looking for', value: 'Roles in quantitative finance' },
             { label: 'Now', value: 'Co-founder and CTO of DataRank' },
             { label: 'Before', value: 'Research assistant at CityU, on LLM agents for a trading platform' },
             { label: 'Degree', value: 'Mechanical engineering, Polytechnique Montréal' },
@@ -90,7 +89,7 @@ export function Home() {
       </section>
 
       <section className="mt-20 grid justify-items-start gap-6 border-t border-line pt-12 sm:mt-32 sm:pt-16">
-        <h2 className="ds-title-2 max-w-[18em]">You need someone who checks the result before believing it</h2>
+        <h2 className="ds-title-2 max-w-[18em]">Open to quantitative finance roles</h2>
         <div className="flex flex-wrap gap-3"><ButtonLink href="/contact" variant="primary">Write to me</ButtonLink><ButtonLink href={CV}>Read my CV</ButtonLink><CopyButton size="md" variant="secondary" value={EMAIL} label="Copy my address" /></div>
       </section>
     </Shell>

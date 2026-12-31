@@ -4,6 +4,8 @@ import { CodeBlock } from '@/ds/code'
 import { FeatureRow } from '@/ds/site'
 import { CleaningChart, DAYS, GapChart, HorizonChoice, MEAN, percent, SpreadChart } from '@/components/ofi-charts'
 import { Details, Part, Points, ProjectPage, Question } from '@/components/ProjectPage'
+import { StackDiagram } from '@/components/stack/StackDiagram'
+import stack from '@/components/stack/deepOfiStack'
 import ofi from '@/data/deep-ofi.json'
 
 export function DeepOfi() {
@@ -75,6 +77,7 @@ export function DeepOfi() {
 
       <Details items={[
         { title: 'Keep one book state per timestamp', content: <CodeBlock lang="python" title="src/data/loader.py" code={COLLAPSE} /> },
+        { title: 'The stack', content: <StackDiagram data={stack} /> },
         { title: 'Run it', content: <CodeBlock lang="shell" title="The order book data is licensed: the scripts fetch it with your own Databento key" code={RUN} /> },
       ]} />
     </ProjectPage>
