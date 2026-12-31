@@ -1,4 +1,4 @@
-import { PHONE, useMedia } from '@/ds'
+import { DataTable, PHONE, useMedia } from '@/ds'
 import { BarChart } from '@/ds/charts'
 import { CodeBlock } from '@/ds/code'
 import { FeatureRow } from '@/ds/site'
@@ -7,8 +7,14 @@ import { StackDiagram } from '@/components/stack/StackDiagram'
 import stack from '@/components/stack/sentimentStack'
 import { LABELS, QUINTILES } from '@/data/results'
 
+const TONES = ['Positive', 'Negative', 'Neutral']
+
 export function Sentiment() {
   const phone = useMedia(PHONE)
+  // Four names do not fit under the bars of a phone: a table there.
+  const labels = phone
+    ? <DataTable label="Share of the articles with each label" rows={LABELS} rowKey={(m) => m.label} columns={[{ key: 'model', label: 'Model', cell: (m) => m.label }, ...TONES.map((name, i) => ({ key: name, label: name, numeric: true, main: true, cell: (m: { value: number[] }) => `${m.value[i].toFixed(1)}%` }))]} />
+    : <BarChart label="Share of the articles with each label" height={340} parts={TONES} data={LABELS} format={(v) => `${v.toFixed(1)}%`} formatTick={(v) => `${v}%`} />
   return (
     <ProjectPage
       id="sentiment-analysis"
@@ -29,7 +35,7 @@ export function Sentiment() {
         <p>If tone helped, the returns above would climb from the most negative news to the most positive. The days with the most positive news have the lowest return.</p>
       </Question>
 
-      <FeatureRow size="wide" title="The models do not agree on what positive means" show={<BarChart across={phone} label="Share of the articles with each label" height={340} parts={['Positive', 'Negative', 'Neutral']} data={LABELS} format={(v) => `${v.toFixed(1)}%`} formatTick={(v) => `${v}%`} />}>
+      <FeatureRow size="wide" title="The models do not agree on what positive means" show={labels}>
         <p>VADER finds 63.5% of the articles positive. FinBERT, trained on financial text, finds 28.1%. BERT and FinBERT give the same label to 37.5% of them.</p>
         <p>A result on sentiment depends on the model that measures it, before any price comes in.</p>
       </FeatureRow>

@@ -8,7 +8,10 @@ import stack from '@/components/stack/attentionComparatorStack'
 import { ATTENTION, ATTENTION_BY_DOMAIN } from '@/data/results'
 
 export function Attention() {
-  const phone = useMedia(PHONE)
+  // Four names do not fit under the bars of a phone: a table there.
+  const byDomain = useMedia(PHONE)
+    ? <DataTable label="Largest attention from [CLS], by domain" rows={ATTENTION_BY_DOMAIN} rowKey={(d) => d.label} columns={[{ key: 'domain', label: 'Domain', cell: (d) => d.label }, ...ATTENTION.map((m, i) => ({ key: m.model, label: m.model, numeric: true, main: true, cell: (d: { value: number[] }) => d.value[i].toFixed(3) }))]} />
+    : <BarChart grouped label="Largest attention from [CLS], by domain" height={340} parts={ATTENTION.map((m) => m.model)} data={ATTENTION_BY_DOMAIN} format={(v) => v.toFixed(3)} formatTick={(v) => v.toFixed(2)} />
   return (
     <ProjectPage
       id="attention-comparator"
@@ -34,7 +37,7 @@ export function Attention() {
         <p>Each model starts a sentence with a special token, [CLS] in BERT. I look at how it spreads its attention over the other tokens. A high maximum means that this token fixes on one of them.</p>
       </Question>
 
-      <FeatureRow size="wide" title="The order is the same in the four domains" show={<BarChart grouped across={phone} label="Largest attention from [CLS], by domain" height={340} parts={ATTENTION.map((m) => m.model)} data={ATTENTION_BY_DOMAIN} format={(v) => v.toFixed(3)} formatTick={(v) => v.toFixed(2)} />}>
+      <FeatureRow size="wide" title="The order is the same in the four domains" show={byDomain}>
         <p>The first token of RoBERTa fixes the most on one word, the one of BERT the least, and DistilBERT sits between them. The subject of the headline changes little.</p>
         <p>This is only about the first token. Over the whole headline, DistilBERT spreads its attention more than BERT: an entropy of 58.3 against 55.9.</p>
       </FeatureRow>
